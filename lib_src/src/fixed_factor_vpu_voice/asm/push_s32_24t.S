@@ -12,7 +12,7 @@
 
 .text
 .issue_mode dual
-.globl FUNCTION_NAME;
+.globl FUNCTION_NAME
 .type FUNCTION_NAME,@function
 .align 16
 .cc_top FUNCTION_NAME.function,FUNCTION_NAME
@@ -27,10 +27,6 @@ FUNCTION_NAME: // (int32_t * state, int32_t new_samp)
     {   ldc r3, 32                     ;   ldc r11, 0                      }
     {   ldc r2, 15                    ;   vsetc r11                       }
     {   ldaw r11, r0[r2]           ;                                   } // r11 -> st[15 - 23]
-
-//#undef indx
-//#define buff            r2
-
     {   add r2, r11, 4                ;   vldr r11[0]                     } // buff -> st[16 - 24] // vR has st[15 - 23]
     {   sub r11, r11, r3               ;   vstr r2[0]                    } // r11  -> st[7  - 15] // buff has vR
 
@@ -46,11 +42,15 @@ FUNCTION_NAME: // (int32_t * state, int32_t new_samp)
 #endif // Only available for XS3 with VPU
         retsp NSTACKWORDS
 
-.cc_bottom FUNCTION_NAME.function;
-.set FUNCTION_NAME.nstackwords,NSTACKWORDS;     .global FUNCTION_NAME.nstackwords;
-.set FUNCTION_NAME.maxcores,1;                  .global FUNCTION_NAME.maxcores;
-.set FUNCTION_NAME.maxtimers,0;                 .global FUNCTION_NAME.maxtimers;
-.set FUNCTION_NAME.maxchanends,0;               .global FUNCTION_NAME.maxchanends;
+.cc_bottom FUNCTION_NAME.function
+.set FUNCTION_NAME.nstackwords,NSTACKWORDS
+.global FUNCTION_NAME.nstackwords
+.set FUNCTION_NAME.maxcores,1
+.global FUNCTION_NAME.maxcores
+.set FUNCTION_NAME.maxtimers,0
+.global FUNCTION_NAME.maxtimers
+.set FUNCTION_NAME.maxchanends,0
+.global FUNCTION_NAME.maxchanends
 
 #undef FUNCTION_NAME
 
